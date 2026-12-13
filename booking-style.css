@@ -1,0 +1,226 @@
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    /* خلفية متدرجة بألوان مريحة وعصرية */
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite; /* حركة انسيابية للخلفية */
+    color: #2d3748;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* أنيميشن تحريك ألوان الخلفية */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 10; /* عشان تظهر فوق الأشكال */
+}
+
+/* الأشكال الهندسية المزخرفة في الخلفية */
+.shape {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    border-radius: 50%;
+    animation: floatShapes 8s ease-in-out infinite;
+    z-index: 1;
+}
+
+.shape-1 { width: 150px; height: 150px; top: 10%; right: 10%; }
+.shape-2 { width: 250px; height: 250px; bottom: 5%; left: 5%; animation-delay: 2s; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+.shape-3 { width: 100px; height: 100px; top: 60%; right: 5%; animation-delay: 4s; }
+
+/* أنيميشن طفو الأشكال وزخرفتها */
+@keyframes floatShapes {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+/* ستايل العناوين */
+.hero-section h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.hero-section .highlight {
+    color: #fffb00; /* لون أصفر ذهبي ملفت للعنوان الفرعي */
+    background: linear-gradient(120deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+    padding: 0 10px;
+    border-radius: 5px;
+}
+
+.hero-section .subtitle {
+    font-size: 1.15rem;
+    color: #ffffff;
+    max-width: 600px;
+    margin: 0 auto 20px;
+    line-height: 1.7;
+    opacity: 0.95;
+}
+
+.phone-link {
+    font-size: 1.1rem;
+    color: #ffffff;
+    margin-bottom: 35px;
+    background: rgba(0, 0, 0, 0.15);
+    display: inline-block;
+    padding: 5px 20px;
+    border-radius: 50px;
+}
+.phone-link span {
+    font-weight: bold;
+    color: #fffb00;
+}
+
+/* الحاوية بتقنية الزجاج الشفاف (Glassmorphism) */
+.form-container {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px); /* عمل ضباب خلف الكارت ليظهر كالزجاج */
+    -webkit-backdrop-filter: blur(15px);
+    padding: 40px 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* تقسيم الحقول */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+    text-align: right;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: #1a202c;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    background-color: #ffffff;
+    text-align: right;
+    transition: all 0.3s ease;
+}
+
+/* تأثير الإضاءة عند الضغط على الحقل */
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #23a6d5;
+    box-shadow: 0 0 12px rgba(35, 166, 213, 0.3);
+    transform: translateY(-2px);
+}
+
+/* تصميم الأزرار المودرن الدائرية */
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* زر الحجز الرئيسي */
+.btn-primary {
+    background: linear-gradient(135deg, #23a6d5, #23d5ab);
+    color: white;
+    border: none;
+    padding: 16px 45px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(35, 213, 171, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(35, 213, 171, 0.6);
+}
+
+/* زر الاتصال الشفاف */
+.btn-secondary {
+    background-color: transparent;
+    color: #2d3748;
+    border: 2px solid #2d3748;
+    padding: 14px 40px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #2d3748;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* صندوق رسالة النجاح المزخرف */
+.success-box {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+    padding: 25px;
+    border-radius: 16px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border: 2px solid #10b981;
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* توافق الشاشات للموبايل */
+@media (max-width: 600px) {
+    .cta-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+    .shape {
+        display: none; /* إخفاء الأشكال على الموبايل لضمان السرعة */
+    }
+}

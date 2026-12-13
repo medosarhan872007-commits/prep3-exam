@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امتحان الصف الثالث الإعدادي - الدراسات الاجتماعية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f7fb;
+      color: #1e293b;
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .exam-header {
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      color: #ffffff;
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .exam-header h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .exam-header p {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      opacity: 0.92;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .timer-bar {
+      background: #111827;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .timer-badge {
+      background: #dc2626;
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    .timer-badge.warning {
+      background: #b91c1c;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .exam-container {
+      max-width: 920px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .student-box,
+    .question-card,
+    .result-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .student-box label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .student-box input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 24px 0 12px;
+      border-right: 4px solid #2563eb;
+      padding-right: 10px;
+    }
+
+    .sub-item-label {
+      display: block;
+      font-weight: 700;
+      margin: 14px 0 6px;
+      color: #0f172a;
+    }
+
+    .sub-item-label:first-of-type {
+      margin-top: 4px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .option-item input[type="radio"] {
+      accent-color: #2563eb;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    textarea.essay-input {
+      width: 100%;
+      min-height: 85px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      resize: vertical;
+    }
+
+    .short-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .submit-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .btn-submit {
+      background: #ea580c;
+      color: #ffffff;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      background: #c2410c;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 24px;
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .result-box h2 {
+      margin-top: 0;
+      color: #15803d;
+    }
+
+    .result-score {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <header class="exam-header">
+    <h1>امتحان الصف الثالث الإعدادي - الدراسات الاجتماعية</h1>
+    <p>الدرس الثاني: النظم البيئية الصحراوية والمائية في قارات العالم الجديد - منصة الأستاذ تامر سرحان</p>
+    <div class="header-actions">
+      <a href="index.html" class="nav-btn">العودة للرئيسية</a>
+      <a href="booking.html" class="nav-btn">احجز مكانك الآن</a>
+    </div>
+  </header>
+
+  <div class="timer-bar">
+    <span>الوقت المتبقي للامتحان (45 دقيقة):</span>
+    <span id="timerDisplay" class="timer-badge">45:00</span>
+  </div>
+
+  <main class="exam-container">
+    <form id="examForm" novalidate>
+      <div class="student-box">
+        <label for="studentName">اسم الطالب:</label>
+        <input type="text" id="studentName" name="studentName" placeholder="اكتب اسمك الثلاثي هنا..." />
+      </div>
+
+      <h2 class="section-title">السؤال الأول: اختر الإجابة الصحيحة من بين (أ - ب - ج - د)</h2>
+
+      <div class="question-card" data-q-label="اختياري 1">
+        <div class="question-title">1- يُعد خلو قارة أستراليا من النظم البيئية لـ «الصحارى الباردة» دليلًا على ....................</div>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="radio" name="q1" value="(أ) ضيق مساحة القارة الإجمالية" />
+            <span>(أ) ضيق مساحة القارة الإجمالية</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q1" value="(ب) سيادة المناخ البارد بها" />
+            <span>(ب) سيادة المناخ البارد بها</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q1" value="(ج) موقعها الفلكي بعيدًا عن القطبين" />
+            <span>(ج) موقعها الفلكي بعيدًا عن القطبين</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q1" value="(د) افتقارها للسلاسل الجبلية المرتفعة" />
+            <span>(د) افتقارها للسلاسل الجبلية المرتفعة</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question-card" data-q-label="اختياري 2">
+        <div class="question-title">2- أفضل بيئة لنمو نظام «المانجروف» في قارات العالم الجديد هي ....................</div>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="radio" name="q2" value="(أ) الخلجان الهادئة ومصبات الأنهار" />
+            <span>(أ) الخلجان الهادئة ومصبات الأنهار</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q2" value="(ب) الشواطئ الصخرية المرتفعة جدًا" />
+            <span>(ب) الشواطئ الصخرية المرتفعة جدًا</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q2" value="(ج) المناطق القطبية شديدة البرودة" />
+            <span>(ج) المناطق القطبية شديدة البرودة</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q2" value="(د) المناطق الاستوائية المطيرة" />
+            <span>(د) المناطق الاستوائية المطيرة</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="question-card" data-q-label="اختياري 3">
+        <div class="question-title">3- «خمس المياه العذبة الجارية عالميًا» حقيقة ترتبط بنظام ....................</div>
+        <div class="options-grid">
+          <label class="option-item">
+            <input type="radio" name="q3" value="(أ) المسيسيبي في أمريكا الشمالية" />
+            <span>(أ) المسيسيبي في أمريكا الشمالية</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q3" value="(ب) مرى ودارلنج في أستراليا" />
+            <span>(ب) مرى ودارلنج في أستراليا</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q3" value="(ج) سانت لورانس بالبحيرات العظمى" />
+            <span>(ج) سانت لورانس بالبحيرات العظمى</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="q3" value="(د) الأمازون في أمريكا الجنوبية" />
+            <span>(د) الأمازون في أمريكا الجنوبية</span>
+          </label>
+        </div>
+      </div>
+
+      <h2 class="section-title">السؤال الثاني: حدد أوجه الشبه والاختلاف بين:</h2>
+      <div class="question-card">
+        <div class="question-title">- بحيرة سوبيريور وبحيرة تيتكاكا.</div>
+        <textarea class="essay-input" name="q2_compare" placeholder="اكتب أوجه الشبه والاختلاف هنا..."></textarea>
+      </div>
+
+      <h2 class="section-title">السؤال الثالث: ما الرابط المشترك بين...؟</h2>
+      <div class="question-card">
+        <div class="question-title">- الأطراف الشمالية لأمريكا الشمالية وجزيرة جرينلاند.</div>
+        <textarea class="essay-input" name="q3_link" placeholder="اكتب الرابط المشترك هنا..."></textarea>
+      </div>
+
+      <h2 class="section-title">السؤال الرابع: ما العلاقة بين...؟</h2>
+      <div class="question-card">
+        <label class="sub-item-label" for="rel1">1- نظامي الصحارى الحارة والمعتدلة بقارة أمريكا الشمالية والمرتفعات الجبلية.</label>
+        <input type="text" id="rel1" name="rel1" class="short-input" placeholder="اكتب العلاقة هنا..." />
+
+        <label class="sub-item-label" for="rel2">2- النظم النهرية بقارة أستراليا ومعدلات البخر.</label>
+        <input type="text" id="rel2" name="rel2" class="short-input" placeholder="اكتب العلاقة هنا..." />
+
+        <label class="sub-item-label" for="rel3">3- بحيرة تيتكاكا والأمن المائي لدولتي بيرو وبوليفيا.</label>
+        <input type="text" id="rel3" name="rel3" class="short-input" placeholder="اكتب العلاقة هنا..." />
+
+        <label class="sub-item-label" for="rel4">4- التيارات البحرية وازدهار النظم البيئية الساحلية في قارات العالم الجديد.</label>
+        <input type="text" id="rel4" name="rel4" class="short-input" placeholder="اكتب العلاقة هنا..." />
+      </div>
+
+      <h2 class="section-title">السؤال التاسع: حدد:</h2>
+      <div class="question-card">
+        <label class="sub-item-label" for="det1">1- التوزيع الجغرافي لنظام الصحارى الباردة في العالم الجديد.</label>
+        <input type="text" id="det1" name="det1" class="short-input" placeholder="اكتب التوزيع الجغرافي هنا..." />
+
+        <label class="sub-item-label" for="det2">2- أنواع النظم البيئية للمياه المالحة.</label>
+        <input type="text" id="det2" name="det2" class="short-input" placeholder="اكتب أنواع النظم البيئية للمياه المالحة هنا..." />
+
+        <label class="sub-item-label" for="det3">3- أنواع النظم البيئية للمياه العذبة.</label>
+        <input type="text" id="det3" name="det3" class="short-input" placeholder="اكتب أنواع النظم البيئية للمياه العذبة هنا..." />
+      </div>
+
+      <h2 class="section-title">السؤال العاشر: دلل على صحة العبارتين الآتيتين:</h2>
+      <div class="question-card">
+        <label class="sub-item-label" for="prov1">1- يوجد في الأمريكتين العديد من النظم النهرية.</label>
+        <textarea id="prov1" name="prov1" class="essay-input" placeholder="اكتب الدليل هنا..."></textarea>
+
+        <label class="sub-item-label" for="prov2">2- يرتبط موقع النظم الصحراوية الحارة والمعتدلة بقارة أمريكا الشمالية بالجبال.</label>
+        <textarea id="prov2" name="prov2" class="essay-input" placeholder="اكتب الدليل هنا..."></textarea>
+      </div>
+
+      <h2 class="section-title">تدريبات الأضواء - الجزء 2: أكمل العبارات الآتية بكلمات مناسبة</h2>
+      <div class="question-card">
+        <label class="sub-item-label" for="comp1">1- البحيرة الوحيدة التي تقع بالكامل داخل الولايات المتحدة من البحيرات العظمى هي بحيرة ....................</label>
+        <input type="text" id="comp1" name="comp1" class="short-input" placeholder="اكتب الإجابة هنا..." />
+
+        <label class="sub-item-label" for="comp2">2- تُعد أكبر بحيرة عذبة في العالم من حيث المساحة، بحيرة ....................</label>
+        <input type="text" id="comp2" name="comp2" class="short-input" placeholder="اكتب الإجابة هنا..." />
+
+        <label class="sub-item-label" for="comp3">3- تقع بحيرة تيتكاكا في مرتفعات ....................</label>
+        <input type="text" id="comp3" name="comp3" class="short-input" placeholder="اكتب الإجابة هنا..." />
+
+        <label class="sub-item-label" for="comp4">4- يشتهر ساحل فلوريدا بوجود نظام ....................</label>
+        <input type="text" id="comp4" name="comp4" class="short-input" placeholder="اكتب الإجابة هنا..." />
+
+        <label class="sub-item-label" for="comp5">5- يُعد حاجز ................... المرجاني ثاني أكبر حاجز مرجاني في العالم.</label>
+        <input type="text" id="comp5" name="comp5" class="short-input" placeholder="اكتب الإجابة هنا..." />
+      </div>
+
+      <h2 class="section-title">تدريبات الأضواء - الجزء 2: اكتب كلمة (صواب) أمام العبارة الصحيحة، وكلمة (خطأ) أمام العبارة غير الصحيحة</h2>
+      <div class="question-card">
+        <div class="question-title" data-q-label="صح وخطأ 1">1- أكبر نظام لبحيرات المياه العذبة في العالم يقع في قارة أمريكا الجنوبية.</div>
+        <div class="options-grid">
+          <label class="option-item"><input type="radio" name="tf1" value="صواب" /><span>صواب</span></label>
+          <label class="option-item"><input type="radio" name="tf1" value="خطأ" /><span>خطأ</span></label>
+        </div>
+
+        <div class="question-title" data-q-label="صح وخطأ 2" style="margin-top: 14px;">2- تُعد بحيرة تيتكاكا أعلى بحيرة صالحة للملاحة في العالم.</div>
+        <div class="options-grid">
+          <label class="option-item"><input type="radio" name="tf2" value="صواب" /><span>صواب</span></label>
+          <label class="option-item"><input type="radio" name="tf2" value="خطأ" /><span>خطأ</span></label>
+        </div>
+
+        <div class="question-title" data-q-label="صح وخطأ 3" style="margin-top: 14px;">3- تتميز سواحل أمريكا الجنوبية بكثرة الخلجان مقارنة بأمريكا الشمالية.</div>
+        <div class="options-grid">
+          <label class="option-item"><input type="radio" name="tf3" value="صواب" /><span>صواب</span></label>
+          <label class="option-item"><input type="radio" name="tf3" value="خطأ" /><span>خطأ</span></label>
+        </div>
+
+        <div class="question-title" data-q-label="صح وخطأ 4" style="margin-top: 14px;">4- التيارات البحرية هي تدفقات مائية مستمرة تتحرك في مسارات محددة.</div>
+        <div class="options-grid">
+          <label class="option-item"><input type="radio" name="tf4" value="صواب" /><span>صواب</span></label>
+          <label class="option-item"><input type="radio" name="tf4" value="خطأ" /><span>خطأ</span></label>
+        </div>
+
+        <div class="question-title" data-q-label="صح وخطأ 5" style="margin-top: 14px;">5- تُعد السلاحف الخضراء من الكائنات المهددة بالانقراض في الحاجز المرجاني العظيم.</div>
+        <div class="options-grid">
+          <label class="option-item"><input type="radio" name="tf5" value="صواب" /><span>صواب</span></label>
+          <label class="option-item"><input type="radio" name="tf5" value="خطأ" /><span>خطأ</span></label>
+        </div>
+      </div>
+
+      <div class="submit-wrap">
+        <button type="button" id="submitBtn" class="btn-submit">تسليم الامتحان</button>
+      </div>
+    </form>
+
+    <div id="resultBox" class="result-box">
+      <h2>تم استلام إجاباتك</h2>
+      <div id="resultScore" class="result-score"></div>
+      <p id="resultMessage"></p>
+    </div>
+  </main>
+
+  <script>
+    const TOTAL_SECONDS = 45 * 60;
+    let remainingSeconds = TOTAL_SECONDS;
+    let isSubmitted = false;
+
+    const timerDisplay = document.getElementById("timerDisplay");
+    const submitBtn = document.getElementById("submitBtn");
+    const examForm = document.getElementById("examForm");
+    const resultBox = document.getElementById("resultBox");
+    const resultScore = document.getElementById("resultScore");
+    const resultMessage = document.getElementById("resultMessage");
+
+    function sendExamToFormspree(payload) {
+      fetch("https://formspree.io/f/xpqgkjjr", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    function updateTimerDisplay() {
+      if (!timerDisplay) return;
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      timerDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      if (remainingSeconds <= 5 * 60) {
+        timerDisplay.classList.add("warning");
+      }
+    }
+
+    updateTimerDisplay();
+
+    const countdown = setInterval(() => {
+      if (isSubmitted) {
+        clearInterval(countdown);
+        return;
+      }
+
+      if (remainingSeconds > 0) {
+        remainingSeconds--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(countdown);
+        submitExam(true);
+      }
+    }, 1000);
+
+    function submitExam(autoSubmitted = false) {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      clearInterval(countdown);
+
+      const nameEl = document.getElementById("studentName");
+      const studentName = nameEl && nameEl.value.trim() ? nameEl.value.trim() : "طالب غير مسجل";
+
+      const allAnswers = [];
+
+      if (examForm) {
+        const choiceGroups = ["q1", "q2", "q3", "tf1", "tf2", "tf3", "tf4", "tf5"];
+        choiceGroups.forEach(groupName => {
+          const selected = examForm.querySelector(`input[name="${groupName}"]:checked`);
+          const anyRadio = examForm.querySelector(`input[name="${groupName}"]`);
+          const qLabel =
+            anyRadio?.closest("[data-q-label]")?.dataset.qLabel ||
+            anyRadio?.closest(".question-card")?.querySelector(".question-title")?.textContent?.trim() ||
+            groupName;
+
+          if (selected) {
+            allAnswers.push(`${qLabel}: ${selected.value}`);
+          }
+        });
+
+        const fields = examForm.querySelectorAll("textarea, input[type='text']:not(#studentName)");
+        fields.forEach(field => {
+          const val = field.value.trim();
+          if (val) {
+            const label = examForm.querySelector(`label[for="${field.id}"]`);
+            const cardTitle = field.closest(".question-card")?.querySelector(".question-title")?.textContent?.trim();
+            const titleText = label ? label.textContent.trim() : (cardTitle || field.name);
+            allAnswers.push(`${titleText} => ${val}`);
+          }
+        });
+      }
+
+      const statusText = autoSubmitted
+        ? "انتهى الوقت وتم إرسال إجاباتك تلقائياً."
+        : "تم إرسال إجاباتك بنجاح دون عرض درجة.";
+
+      const detailsSummary =
+        allAnswers.length > 0
+          ? `الإجابات: ${allAnswers.join(" | ")}`
+          : "لم يتم كتابة أو اختيار إجابات.";
+
+      if (resultScore) {
+        resultScore.textContent = `الطالب: ${studentName}`;
+      }
+
+      if (resultMessage) {
+        resultMessage.textContent = `${statusText} ${detailsSummary}`;
+      }
+
+      if (resultBox) {
+        resultBox.style.display = "block";
+        resultBox.scrollIntoView({ behavior: "smooth" });
+      }
+sendExamToFormspree({
+        اسم_الطالب: studentName,
+        الصف_الدراسي: "الثالث الإعدادي",
+        الدرس: "النظم البيئية الصحراوية والمائية في قارات العالم الجديد",
+        الحالة: statusText,
+        التفاصيل: detailsSummary
+      });
+    }
+
+    if (examForm) {
+      examForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        submitExam(false);
+      });
+    }
+
+    if (submitBtn) {
+      submitBtn.setAttribute("type", "button");
+      submitBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        submitExam(false);
+      });
+    }
+  </script>
+</body>
+</html>
